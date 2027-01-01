@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Agent Kit · Request lab</title>
+<style>
+:root{color-scheme:light dark;--paper:#f5f5ee;--card:#fff;--ink:#17261e;--hint:#4b6154;--stroke:#ced6cc;--mark:#d7f488;--deep:#163f32;--warm:#fbe9d4;--amber:#753400;--green:#ceefd7;--text:#0d472c;--ring:#167d49}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:968px;margin:auto;padding:clamp(16px,4vw,48px)}
+header,.row,nav,.switch,.moment{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--stroke);padding:0 0 17px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:750;letter-spacing:-.6px;font-size:21px}
+.logo svg{width:30px;height:30px}
+small,.micro,dt{color:var(--hint);font:600 12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.065em;text-transform:uppercase}
+h1{font:500 clamp(36px,5.5vw,56px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:32px 0 22px}
+h2{font-size:clamp(22px,3.5vw,30px);letter-spacing:-.039em;line-height:1.15;margin:6px 0 16px;overflow-wrap:anywhere}
+nav,.switch{gap:5px}
+button{font:inherit;cursor:pointer;color:inherit;border:1px solid var(--stroke);background:var(--card);padding:10px 16px;line-height:1.25;border-radius:10px;min-height:46px;font-weight:550;-webkit-tap-highlight-color:transparent;overflow-wrap:anywhere}
+button:hover{border-color:var(--hint)}
+button:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+button[aria-pressed=true]{background:var(--deep);color:var(--mark);border-color:var(--deep)}
+#view{margin:20px 0}
+.panel{padding:clamp(17px,3vw,29px);border:1px solid var(--stroke);background:var(--card);border-radius:19px}
+.moment{justify-content:space-between;margin-bottom:22px}
+.switch{flex-wrap:nowrap}
+.switch button{font:600 14px ui-monospace,Menlo,monospace;min-width:59px;padding:8px}
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.job{background:var(--paper);border:1px solid var(--stroke);border-radius:12px;padding:16px;min-width:0}
+.job h2{font-size:21px;margin:6px 0 18px}
+.chip{display:inline-block;background:var(--green);color:var(--text);padding:5px 10px;line-height:1.4;border-radius:8px;font-size:15px;font-weight:650}
+.warn{background:var(--warm);color:var(--amber)}
+.status{display:flex;justify-content:space-between;align-items:center;gap:9px}
+.note,footer{color:var(--hint);line-height:1.42;margin:20px 0 0;max-width:62ch}
+.grid{display:grid;gap:13px;grid-template-columns:minmax(196px,1fr) 2fr;align-items:start}
+.choices{display:grid;gap:5px}
+.choices button{text-align:left;font-size:15px}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:21px 0 0}
+dt{font-size:11px}
+dl div{border-top:1px solid var(--stroke);padding-top:10px}
+dd{margin:2px 0 0;font-size:clamp(17px,3vw,24px);font-weight:600;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+dl .wide{grid-column:1 / -1}
+.meter{display:flex;margin:15px 0 0;gap:5px}
+.meter i{height:5px;border-radius:1px;background:var(--stroke);flex:1}
+.meter .lit{background:var(--ring)}
+footer{display:flex;gap:8px;align-items:center;font-size:14px;margin:18px 0}
+[hidden]{display:none!important}
+@media(max-width:730px){
+ main{padding:18px}h1{margin:25px 0 18px}
+ nav{display:grid;grid-template-columns:1fr 1fr}
+ nav button{font-size:15px;padding-inline:6px}
+ .jobs,.grid{grid-template-columns:1fr}
+ .moment{margin-bottom:12px;gap:7px}
+ .switch{width:100%}.switch button{flex:1;min-width:0;padding-inline:2px}
+ .job{padding:12px;display:grid;grid-template-columns:1fr auto;gap:2px 4px;align-items:center}
+ .job .micro{grid-column:1}.job h2{font-size:17px;margin:0}
+ .job .chip{grid-row:1/3;grid-column:2;max-width:120px;text-align:center;font-size:14px}
+ .meter{grid-column:1/-1;margin-top:9px}
+ .grid .panel{grid-row:1}
+ .choices{grid-template-columns:1fr 1fr}
+ .choices button{padding:9px 11px;font-size:14px}
+ .note{font-size:15px;margin-top:14px}.chip{padding:5px 7px}
+ header small{font-size:11px}
+}
+@media(max-width:365px){main{padding:12px}.panel{padding:12px}.logo{font-size:18px}.job .chip{max-width:92px}.micro{font-size:10px}.job h2{font-size:16px}header{gap:4px}header small{font-size:10px}}
+@media(prefers-color-scheme:dark){:root{--paper:#101b16;--card:#192820;--ink:#f4f6e9;--hint:#b2c4b9;--stroke:#385044;--deep:#d7f488;--mark:#1c321d;--green:#224a3b;--text:#c1f9d3;--warm:#51351b;--amber:#ffd2a2;--ring:#d7f488}}
+</style></head>
+<body><main>
+<header><span class="logo"><svg aria-hidden="true" viewBox="0 0 30 30" fill="currentColor"><path d="M2 2h10v7H2zm0 10h16v6H2zm0 9h10v7H2zm15-19h11v7H17zm6 10h5v6h-5zm-6 9h11v7H17z"/></svg>Agent Kit</span><small>Offline · sample data</small></header>
+<h1>Follow a request</h1>
+<nav aria-label="Scenarios" id="groups"></nav>
+<section id="view" aria-label="Current example"></section>
+<footer id="foot"></footer>
+</main>
+<script type="application/json" id="content">%%DATA%%</script>
+<script>
+'use strict'
+const {snapshots,rows} = JSON.parse(document.querySelector('#content').textContent)
+const groups = {
+  'Three at once':[],
+  'Delivery':['post-before-receipt','on-device','untimed','agent-accepted','result-without-post','record-empty','record-partial','record-complete','correlated','reconnect'],
+  'Exceptions':['lost','no-speech','late','ambiguous','awaiting-decision','reissued','no-access','partial','stale-error','disagreement','queued'],
+  'Setup':['machine-only','stale-worker','blocked-route','connected']
+}
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+const view=document.querySelector('#view')
+const ms=x=> x==null?'—':x<1000?x+' ms':(x/1000).toFixed(2)+' s'
+function buttons(mount,options,select){
+ const controls=options.map(([label,value])=>{
+  const b=el('button',label)
+  b.type='button'
+  b.onclick=()=>{for(const c of controls)c.setAttribute('aria-pressed',String(b===c));select(value)}
+  mount.append(b);return b
+ })
+ controls[0].click()
+}
+function status(label){
+ const warn=['Needs review','Needs approval','Incomplete','Access removed','Failed','Outcome unknown','Check setup'].includes(label)
+ return el('span',label,'chip'+(warn?' warn':''))
+}
+function burst(){
+ const box=el('div',undefined,'panel'),head=el('div',undefined,'moment'),tabs=el('div',undefined,'switch'),jobs=el('div',undefined,'jobs'),hint=el('p',undefined,'note')
+ head.append(el('span','Time since save','micro'),tabs);box.append(head,jobs,hint);view.append(box)
+ tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Elapsed time')
+ jobs.setAttribute('aria-live','polite')
+ const notes=['A conversation and two independent questions are running.','The calculation reached the messaging service first.','The conversation is still open. Both posts were accepted.','One answer was seen on the phone. The plan needs approval.']
+ buttons(tabs,[['0.1 s',0],['1 s',1],['2 s',2],['4 s',3]],which=>{
+  jobs.replaceChildren()
+  for(const {name,lane,result:r} of snapshots[which]){
+   const job=el('article',undefined,'job')
+   const meter=el('div',undefined,'meter');meter.setAttribute('aria-hidden','true')
+   for(const ok of [true,r.accepted_ms!=null,r.ended_ms!=null,r.posted_ms!=null,r.seen])meter.append(el('i',undefined,ok?'lit':undefined))
+   job.append(el('span',lane==='ordered'?'Chat':'Question','micro'),el('h2',name),status(r.label),meter);jobs.append(job)
+  }
+  hint.textContent=notes[which]
+ })
+}
+function details(box,item){
+ box.replaceChildren()
+ const r=item.result
+ const title=el('h2',item.name),facts=el('dl')
+ const add=(caption,text,wide=false)=>{const cell=el('div',undefined,wide?'wide':undefined);cell.append(el('dt',caption),el('dd',text));facts.append(cell)}
+ if ('ready' in r){
+  box.append(el('small','Connection checks'),title,status(r.ready?'Ready':'Check setup'))
+  for(const [id,name] of [['machine','VM'],['agent','Agent'],['access','Permission'],['route','Webhook']])add(name,r.failed.includes(id)?'Failed':r.missing.includes(id)?'Unchecked':'Passed')
+  box.append(facts,el('p',item.id==='stale-worker'?'The route result came from a previous installation.':'Only checks from this installation count.','note'))
+ }else{
+  box.append(el('small',item.lane==='independent'?'Question':item.lane==='job'?'Job':'Chat'),title,status(r.label))
+  add(item.lane==='job'?'Worker pickup':'Agent pickup',ms(r.accepted_ms));add('Work ended',ms(r.ended_ms))
+  add('Post accepted',ms(r.posted_ms))
+  if (r.reply!=='unchecked')add('Reply on host',({missing:'Missing',partial:'Partial',present:'Present'})[r.reply])
+  else add('Submissions',String(r.submissions))
+  add('Release to correct answer on phone',ms(r.tta_ms),true)
+  let note='Service times start when the request is saved. A dash means no confirmation.'
+  if(r.seen)note=r.tta_ms==null?'Correct reply confirmed. No phone time recorded.':'The phone timer starts at button release.'
+  if(item.id==='no-speech')note='The speech worker stopped. No assistant received a request.'
+  if(r.reply!=='unchecked')note='Host history alone cannot confirm delivery.'
+  if(r.delivery==='conversation')note='A reply landed in this chat. The request it belongs to is unknown.'
+  if(r.revoked)note='A late receipt can update the history. Access stays revoked.'
+  if(item.id==='lost')note='Check the original request before sending it again.'
+  if(item.id==='ambiguous')note='Name the item before continuing. Nothing was sent.'
+  if(item.id==='reissued')note='Two submissions were recorded. Check the original result.'
+  if(item.id==='disagreement')note='The agent reported both success and failure.'
+  box.append(facts,el('p',note,'note'))
+ }
+}
+buttons(document.querySelector('#groups'),Object.keys(groups).map(x=>[x,x]),name=>{
+ view.replaceChildren()
+ if(!groups[name].length){burst();return}
+ const grid=el('div',undefined,'grid'),choices=el('div',undefined,'choices'),box=el('div',undefined,'panel')
+ box.setAttribute('aria-live','polite')
+ choices.setAttribute('role','group');choices.setAttribute('aria-label',name+' cases')
+ grid.append(choices,box);view.append(grid)
+ const list=groups[name].map(id=>rows.find(r=>r.id===id))
+ buttons(choices,list.map(x=>[x.name,x]),item=>details(box,item))
+})
+document.querySelector('#foot').textContent=rows.length+' tested cases · No network or agents'
+</script></body></html>

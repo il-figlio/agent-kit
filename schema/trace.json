@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "agent-trace/v1",
+  "description": "One scoped command. Times are elapsed milliseconds, with device release-to-seen timing reported independently.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "key",
+    "lane",
+    "events"
+  ],
+  "properties": {
+    "schema": {
+      "const": "agent-trace/v1"
+    },
+    "key": {
+      "$ref": "#/$defs/key"
+    },
+    "lane": {
+      "enum": [
+        "ordered",
+        "independent",
+        "job"
+      ]
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2048,
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "elapsed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "owner",
+        "device",
+        "host",
+        "target",
+        "command",
+        "grant"
+      ],
+      "properties": {
+        "owner": {
+          "$ref": "#/$defs/id"
+        },
+        "device": {
+          "$ref": "#/$defs/id"
+        },
+        "host": {
+          "$ref": "#/$defs/id"
+        },
+        "target": {
+          "$ref": "#/$defs/id"
+        },
+        "command": {
+          "$ref": "#/$defs/id"
+        },
+        "grant": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "seq",
+        "at_ms",
+        "fact"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/key"
+        },
+        "seq": {
+          "$ref": "#/$defs/id"
+        },
+        "at_ms": {
+          "$ref": "#/$defs/elapsed"
+        },
+        "fact": {
+          "enum": [
+            "saved",
+            "queued",
+            "submitted",
+            "accepted",
+            "running",
+            "needs_decision",
+            "review",
+            "unknown",
+            "incomplete",
+            "finished",
+            "failed",
+            "revoked",
+            "reply_missing",
+            "reply_partial",
+            "reply_present",
+            "conversation_match",
+            "post_accepted",
+            "seen_correct"
+          ]
+        },
+        "release_to_seen_ms": {
+          "description": "Use null when the person confirmed a correct reply but did not time it.",
+          "anyOf": [
+            { "$ref": "#/$defs/elapsed" },
+            { "type": "null" }
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "fact": {
+            "const": "seen_correct"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "release_to_seen_ms"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "release_to_seen_ms"
+          ]
+        }
+      }
+    }
+  }
+}

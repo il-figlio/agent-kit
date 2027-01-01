@@ -1,0 +1,29 @@
+{
+  "name": "agent-kit-offline",
+  "description": "Require the complete synthetic suite and a correct projection for each case.",
+  "min_graded_rate": 1,
+  "metrics": [
+    {
+      "name": "pass_rate",
+      "kind": "outcome_rate",
+      "outcome": "pass"
+    },
+    {
+      "name": "passed",
+      "kind": "outcome_count",
+      "outcome": "pass"
+    }
+  ],
+  "thresholds": [
+    {
+      "metric": "pass_rate",
+      "op": ">=",
+      "value": 1
+    },
+    {
+      "metric": "passed",
+      "op": ">=",
+      "value": 25
+    }
+  ]
+}

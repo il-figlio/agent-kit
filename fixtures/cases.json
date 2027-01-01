@@ -1,0 +1,178 @@
+[
+  {
+    "id": "queued",
+    "name": "Ordered work",
+    "lane": "ordered",
+    "steps": [[0,"saved"],[5,"queued"]],
+    "expected": {"label":"Queued","execution":"queued","submissions":0,"tta_ms":null}
+  },
+  {
+    "id": "agent-accepted",
+    "name": "Agent pickup",
+    "lane": "ordered",
+    "steps": [[0,"saved"],[5,"submitted"],[10,"accepted"]],
+    "expected": {"label":"Accepted","execution":"accepted","delivery":"unverified","accepted_ms":10,"ended_ms":null,"tta_ms":null}
+  },
+  {
+    "id": "awaiting-decision",
+    "name": "Mac approval",
+    "lane": "ordered",
+    "steps": [[0,"saved"],[8,"submitted"],[16,"accepted"],[59,"running"],[922,"needs_decision"]],
+    "expected": {"label":"Needs approval","execution":"needs_decision","submissions":1,"tta_ms":null}
+  },
+  {
+    "id": "ambiguous",
+    "name": "Two possible references",
+    "lane": "ordered",
+    "steps": [[0,"saved"],[6,"review"]],
+    "expected": {"label":"Needs review","held":true,"submissions":0,"delivery":"unverified","tta_ms":null}
+  },
+  {
+    "id": "lost",
+    "name": "Dropped connection",
+    "lane": "ordered",
+    "steps": [[0,"saved"],[8,"submitted"],[33,"accepted"],[1800,"unknown"]],
+    "expected": {"label":"Outcome unknown","execution":"unknown","submissions":1,"ended_ms":null,"tta_ms":null}
+  },
+  {
+    "id": "late",
+    "name": "Late result after revocation",
+    "lane": "ordered",
+    "steps": [[0,"saved"],[8,"submitted"],[33,"accepted"],[1800,"unknown"],[1900,"revoked"],[2400,"finished"],[2490,"post_accepted"]],
+    "expected": {"label":"Post accepted","execution":"finished","revoked":true,"delivery":"accepted","submissions":1,"ended_ms":2400,"posted_ms":2490,"seen":false,"tta_ms":null}
+  },
+  {
+    "id": "correlated",
+    "name": "Same conversation",
+    "lane": "ordered",
+    "steps": [[0,"saved"],[7,"submitted"],[15,"accepted"],[120,"running"],[1230,"incomplete"],[1350,"conversation_match"]],
+    "expected": {"label":"Incomplete","delivery":"conversation","execution":"incomplete","posted_ms":null,"seen":false,"tta_ms":null}
+  },
+  {
+    "id": "record-empty",
+    "name": "No recorded reply",
+    "lane": "ordered",
+    "steps": [[0,"saved"],[8,"submitted"],[23,"accepted"],[301,"finished"],[402,"reply_missing"]],
+    "expected": {"label":"Work finished","execution":"finished","reply":"missing","delivery":"unverified","seen":false,"posted_ms":null,"tta_ms":null}
+  },
+  {
+    "id": "record-partial",
+    "name": "Partial reply",
+    "lane": "ordered",
+    "steps": [[0,"saved"],[8,"submitted"],[23,"accepted"],[391,"reply_partial"],[432,"finished"]],
+    "expected": {"label":"Work finished","execution":"finished","reply":"partial","delivery":"unverified","seen":false,"posted_ms":null,"tta_ms":null}
+  },
+  {
+    "id": "record-complete",
+    "name": "Reply on host",
+    "lane": "ordered",
+    "steps": [[0,"saved"],[8,"submitted"],[23,"accepted"],[301,"finished"],[402,"reply_present"],[4800,"reply_missing"]],
+    "expected": {"label":"Work finished","execution":"finished","reply":"present","delivery":"unverified","seen":false,"posted_ms":null,"tta_ms":null}
+  },
+  {
+    "id": "result-without-post",
+    "name": "No delivery proof",
+    "lane": "independent",
+    "steps": [[0,"saved"],[9,"submitted"],[41,"accepted"],[821,"finished"]],
+    "expected": {"label":"Work finished","execution":"finished","delivery":"unverified","submissions":1,"posted_ms":null,"tta_ms":null}
+  },
+  {
+    "id": "post-before-receipt",
+    "name": "Reply arrives first",
+    "lane": "independent",
+    "steps": [[0,"saved"],[7,"submitted"],[22,"accepted"],[861,"post_accepted"],[901,"finished"]],
+    "expected": {"label":"Post accepted","execution":"finished","delivery":"accepted","seen":false,"posted_ms":861,"ended_ms":901,"tta_ms":null}
+  },
+  {
+    "id": "on-device",
+    "name": "Timed on phone",
+    "lane": "independent",
+    "steps": [[0,"saved"],[7,"submitted"],[22,"accepted"],[801,"finished"],[861,"post_accepted"],[1320,"seen_correct",4330]],
+    "expected": {"label":"Answer seen","execution":"finished","delivery":"accepted","seen":true,"accepted_ms":22,"ended_ms":801,"posted_ms":861,"tta_ms":4330}
+  },
+  {
+    "id": "untimed",
+    "name": "Seen without a timer",
+    "lane": "ordered",
+    "steps": [[0,"saved"],[7,"submitted"],[18,"accepted"],[920,"finished"],[999,"post_accepted"],[4800,"seen_correct",null]],
+    "expected": {"label":"Answer seen","execution":"finished","delivery":"accepted","seen":true,"submissions":1,"posted_ms":999,"tta_ms":null}
+  },
+  {
+    "id": "reconnect",
+    "name": "Repeated observation",
+    "lane": "independent",
+    "steps": [[0,"saved"],[7,"submitted"],[22,"accepted"],[861,"finished"]],
+    "order": [4,2,1,2,3,4],
+    "expected": {"label":"Work finished","execution":"finished","submissions":1,"delivery":"unverified","tta_ms":null}
+  },
+  {
+    "id": "no-access",
+    "name": "Access revoked offline",
+    "lane": "ordered",
+    "steps": [[0,"saved"],[7,"queued"],[22,"revoked"]],
+    "expected": {"label":"Access removed","revoked":true,"submissions":0,"tta_ms":null}
+  },
+  {
+    "id": "reissued",
+    "name": "Second submission detected",
+    "lane": "ordered",
+    "steps": [[0,"saved"],[3,"submitted"],[1500,"unknown"],[1720,"submitted"]],
+    "expected": {"label":"Needs review","held":true,"submissions":2,"issues":["repeat_submission","submitted_while_blocked"],"tta_ms":null}
+  },
+  {
+    "id": "stale-error",
+    "name": "Late status after finish",
+    "lane": "ordered",
+    "steps": [[0,"saved"],[7,"submitted"],[22,"accepted"],[211,"finished"],[232,"unknown"],[242,"running"]],
+    "expected": {"label":"Work finished","execution":"finished","ended_ms":211,"tta_ms":null}
+  },
+  {
+    "id": "disagreement",
+    "name": "Conflicting results",
+    "lane": "ordered",
+    "steps": [[0,"saved"],[7,"submitted"],[22,"accepted"],[211,"finished"],[232,"failed"]],
+    "expected": {"label":"Needs review","execution":"unknown","held":true,"issues":["conflicting_results"],"ended_ms":null,"tta_ms":null}
+  },
+  {
+    "id": "partial",
+    "name": "Interrupted after pickup",
+    "lane": "job",
+    "steps": [[0,"saved"],[44,"submitted"],[78,"accepted"],[144,"failed"]],
+    "expected": {"label":"Failed","execution":"failed","ended_ms":144,"submissions":1,"tta_ms":null}
+  },
+  {
+    "id": "no-speech",
+    "name": "Speech unclear",
+    "lane": "job",
+    "steps": [[0,"saved"],[6,"queued"],[18,"submitted"],[22,"accepted"],[508,"failed"]],
+    "expected": {"label":"Failed","execution":"failed","delivery":"unverified","submissions":1,"accepted_ms":22,"ended_ms":508,"seen":false,"posted_ms":null,"tta_ms":null}
+  },
+  {
+    "id": "machine-only",
+    "name": "Only the VM is ready",
+    "generation": 2,
+    "checks": [[2,"machine",true]],
+    "expected": {"ready":false,"failed":[],"missing":["agent","access","route"]}
+  },
+  {
+    "id": "stale-worker",
+    "name": "Old route confirmation",
+    "generation": 2,
+    "checks": [[2,"machine",true],[2,"agent",true],[2,"access",true],[1,"route",true]],
+    "expected": {"ready":false,"failed":[],"missing":["route"]}
+  },
+  {
+    "id": "blocked-route",
+    "name": "Failed webhook check",
+    "generation": 2,
+    "checks": [[2,"machine",true],[2,"agent",true],[2,"access",true],[2,"route",false]],
+    "expected": {"ready":false,"failed":["route"],"missing":[]}
+  },
+  {
+    "id": "connected",
+    "name": "Verified connection",
+    "generation": 2,
+    "checks": [[2,"machine",true],[2,"agent",true],[2,"access",true],[2,"route",true]],
+    "expected": {"ready":true,"failed":[],"missing":[]}
+  }
+]

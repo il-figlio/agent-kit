@@ -1,0 +1,79 @@
+{
+  "schema": "agent-trace/v1",
+  "key": {
+    "owner": 1,
+    "device": 2,
+    "host": 3,
+    "target": 4,
+    "command": 9,
+    "grant": 1
+  },
+  "lane": "independent",
+  "events": [
+    {
+      "key": {
+        "owner": 1,
+        "device": 2,
+        "host": 3,
+        "target": 4,
+        "command": 9,
+        "grant": 1
+      },
+      "seq": 1,
+      "at_ms": 0,
+      "fact": "saved"
+    },
+    {
+      "key": {
+        "owner": 1,
+        "device": 2,
+        "host": 3,
+        "target": 4,
+        "command": 9,
+        "grant": 1
+      },
+      "seq": 2,
+      "at_ms": 7,
+      "fact": "submitted"
+    },
+    {
+      "key": {
+        "owner": 1,
+        "device": 2,
+        "host": 3,
+        "target": 4,
+        "command": 9,
+        "grant": 1
+      },
+      "seq": 3,
+      "at_ms": 22,
+      "fact": "accepted"
+    },
+    {
+      "key": {
+        "owner": 1,
+        "device": 2,
+        "host": 3,
+        "target": 4,
+        "command": 9,
+        "grant": 1
+      },
+      "seq": 4,
+      "at_ms": 861,
+      "fact": "post_accepted"
+    },
+    {
+      "key": {
+        "owner": 1,
+        "device": 2,
+        "host": 3,
+        "target": 4,
+        "command": 9,
+        "grant": 1
+      },
+      "seq": 5,
+      "at_ms": 901,
+      "fact": "finished"
+    }
+  ]
+}
